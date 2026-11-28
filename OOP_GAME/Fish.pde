@@ -11,12 +11,12 @@ class Fish {
     println(lane);
     //Fish spawning lanes
     if (lane == 1) {//create the three possible fish spawns and speed
-      position.y = 200;
+      position.y = 150;
        position.x = random(50,300);
       velocity.x = 3;
     }
     if (lane == 2) {//lane 2
-      position.y = 275;
+      position.y = 250;
       position.x = random(50,300);
       velocity.x = 5;
     }

@@ -19,8 +19,8 @@ void setup() {
       
       if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y)<40) {
         
-        madeFish.velocity.x = madeFish.velocity.x *-1;//
-        madeFish.position.x = madeFish.position.x + 20;//        
+        madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 40 pixels between, switch direction
+        madeFish.position.x = madeFish.position.x + 20;//and move 20 pixels forward
         
       }//end of if dist
       
@@ -42,6 +42,13 @@ void draw() {
   fill(255, 100, 100);
   ellipse(200, 0, 200, 75);
 
+//Draw The bombs
+
+fill(50);
+ellipse(200,200,35,35);
+fill(150);
+
+quad(180,210, 182,213, 213,180, 210,180);
   //draw the Arraylist of fishies
 
   for (int i = 0; i < fishies.size(); i = i+1) {//
