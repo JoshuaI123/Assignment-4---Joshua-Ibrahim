@@ -10,8 +10,8 @@ void setup() {
   pixelDensity(2);
   
   //Make 2 Bombs
- bomb1 = new Bomb();
- bomb2 = new Bomb();
+ bomb1 = new Bomb(1);
+ bomb2 = new Bomb(2);
      
    
   //make a 5 fish ARRAYLIST

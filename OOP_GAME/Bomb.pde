@@ -1,33 +1,25 @@
 class Bomb {
 
   PVector position, velocity;
-
-  int lane = int(random(1, 4));//creates 3 lanes for the Bomb that are exact numbers
-
+  int lane;
   int size;
 
-  Bomb() {//Bomb constructor
+  Bomb(int lane) {//Bomb constructor
     position = new PVector();//vector for position
     velocity = new PVector();//vector for speed
     println(lane);
     //Bomb spawning lanes
-    if (lane == 1) {//create the three possible Bomb spawns and speed
-      position.y = 225;
+    if (lane == 1) {//create the lanes that the bombs spawn on
+      position.y = 185;
        position.x = random(50,300);
-      velocity.x = 1;
-      size = 30;
+      velocity.x = 0.7;
+      size = 25;
     }
     if (lane == 2) {//lane 2
       position.y = 300;
-      position.x = random(50,300);
-      velocity.x = 1;
-      size = 30;
-    }
-    if (lane == 3) {//lane 3
-      position.y = 375;
        position.x = random(50,300);
-      velocity.x = 1;
-      size = 50;
+      velocity.x = -0.7;
+      size = 40;
     }
   }//end of lane if
 
@@ -47,8 +39,8 @@ fill(50);
 ellipse(position.x,position.y,size,size);
 fill(150);
 
-quad(180,205, 182,208, 216,185, 211,185);
-quad(180,185,182,185,212,215,210,215);
+quad(position.x+20,position.y+15, position.x+15,position.y+10, position.x-20,position.y-15, position.x-15,position.y-10);
+quad(position.x-15,position.y-20, position.x-10,position.y-15, position.x+15,position.y+20, position.x+10,position.y+15);
 
   }// end of display Bomb
 }// end of Bomb class
