@@ -4,7 +4,6 @@ class Fish {
 
   int lane = int(random(1, 4));//creates 3 lanes for the fish that are exact numbers
 
-
   Fish() {//fish constructor
     position = new PVector();//vector for position
     velocity = new PVector();//vector for speed

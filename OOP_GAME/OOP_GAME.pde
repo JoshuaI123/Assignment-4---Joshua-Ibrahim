@@ -1,5 +1,6 @@
 ArrayList<Fish> fishies = new ArrayList<Fish>();
-
+Bomb bomb1;
+Bomb bomb2;
 
 //SETUP
 
@@ -7,7 +8,12 @@ void setup() {
   size(400, 400);
 
   pixelDensity(2);
-
+  
+  //Make 2 Bombs
+ bomb1 = new Bomb();
+ bomb2 = new Bomb();
+     
+   
   //make a 5 fish ARRAYLIST
   for (int i = 0; i < 6; i = i+1) {
 
@@ -17,7 +23,7 @@ void setup() {
 
       //checks position of each fish compared to the others
       
-      if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y)<40) {
+      if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y) < 40) {
         
         madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 40 pixels between, switch direction
         madeFish.position.x = madeFish.position.x + 20;//and move 20 pixels forward
@@ -42,13 +48,17 @@ void draw() {
   fill(255, 100, 100);
   ellipse(200, 0, 200, 75);
 
-//Draw The bombs
+// Move and Display bombs
+//first bomb;
 
-fill(50);
-ellipse(200,200,35,35);
-fill(150);
+bomb1.moveBomb();
+bomb1.displayBomb();
 
-quad(180,210, 182,213, 213,180, 210,180);
+//second bomb
+bomb2.moveBomb();
+bomb2.displayBomb();
+
+
   //draw the Arraylist of fishies
 
   for (int i = 0; i < fishies.size(); i = i+1) {//

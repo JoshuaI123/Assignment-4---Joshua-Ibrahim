@@ -4,6 +4,7 @@ class Bomb {
 
   int lane = int(random(1, 4));//creates 3 lanes for the Bomb that are exact numbers
 
+  int size;
 
   Bomb() {//Bomb constructor
     position = new PVector();//vector for position
@@ -14,16 +15,19 @@ class Bomb {
       position.y = 225;
        position.x = random(50,300);
       velocity.x = 1;
+      size = 30;
     }
     if (lane == 2) {//lane 2
       position.y = 300;
       position.x = random(50,300);
       velocity.x = 1;
+      size = 30;
     }
     if (lane == 3) {//lane 3
       position.y = 375;
        position.x = random(50,300);
       velocity.x = 1;
+      size = 50;
     }
   }//end of lane if
 
@@ -37,13 +41,14 @@ class Bomb {
   }// end of move Bomb
 
   void displayBomb() {
+//Draw The bombs
 
-    if (velocity.x < 0) {//checks what direction Bomb is moving
-      //change sprite when swimming right
- 
-    } else {//changes sprite when swimming left
+fill(50);
+ellipse(position.x,position.y,size,size);
+fill(150);
 
-   
-    }//end of else and if
+quad(180,205, 182,208, 216,185, 211,185);
+quad(180,185,182,185,212,215,210,215);
+
   }// end of display Bomb
 }// end of Bomb class
