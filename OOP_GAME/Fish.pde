@@ -22,7 +22,7 @@ class Fish {
     if (lane == 3) {//lane 3
       position.y = 350;
        position.x = random(50,300);
-      velocity.x = 6;
+      velocity.x = 5.5;
     }
   }//end of lane if
 

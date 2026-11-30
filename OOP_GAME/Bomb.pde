@@ -9,18 +9,24 @@ class Bomb {
     velocity = new PVector();//vector for speed
     println(lane);
     //Bomb spawning lanes
-    if (lane == 1) {//create the lanes that the bombs spawn on
+    if (lane == 2) {//create the lanes that the bombs spawn on
       position.y = 185;
        position.x = random(50,300);
       velocity.x = 0.7;
       size = 25;
     }
-    if (lane == 2) {//lane 2
+    if (lane == 3) {//lane 2
       position.y = 300;
        position.x = random(50,300);
       velocity.x = -0.7;
       size = 40;
     }
+    if (lane == 1) {//lane 3
+      position.y = 100;
+       position.x = random(50,300);
+      velocity.x = -0.7;
+      size = 20;
+    }    
   }//end of lane if
 
   void moveBomb() {//makes the Bomb swim around
