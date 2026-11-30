@@ -12,17 +12,17 @@ class Fish {
     if (lane == 1) {//create the three possible fish spawns and speed
       position.y = 150;
        position.x = random(50,300);
-      velocity.x = 3;
+      velocity.x = 2;
     }
     if (lane == 2) {//lane 2
       position.y = 250;
       position.x = random(50,300);
-      velocity.x = 5;
+      velocity.x = 4;
     }
     if (lane == 3) {//lane 3
       position.y = 350;
        position.x = random(50,300);
-      velocity.x = 7;
+      velocity.x = 6;
     }
   }//end of lane if
 
