@@ -1,4 +1,4 @@
-//Create timer
+ //Create timer
 float timerLength = 500;
 float timerValue = 0;
 
@@ -16,12 +16,17 @@ Bomb bomb1;
 Bomb bomb2;
 Bomb bomb3;
 
+int lives = 3;
 //SETUP
 
 void setup() {
   size(400, 400);
 
   pixelDensity(2);
+  
+  //add text
+  
+
   
  //Make Sounds
 //bMusic = new SoundFile(this, "shanty.wav");
@@ -65,6 +70,16 @@ void draw() {
   rect(190, 30, 20, 30);
   fill(255, 100, 100);
   ellipse(200, 0, 200, 75);
+  fill(0);
+  
+  //display text of goal and lives
+   String s = "Shoot all the fish.";
+   String l = "Lives :";
+   textSize(16);
+    text(s, 140,20);
+    text(l, 325,20);
+       textSize(20);
+    text(lives, 376,20);
   
   //Add background music
 /*  if(!bMusic.isPlaying()){
