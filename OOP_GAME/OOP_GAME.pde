@@ -29,25 +29,26 @@ void draw(){
   stroke(10);
   line(190,78,hookX+190,hookY+78);
   fill(200);
-  triangle(hookX + 160,hookY+75, hookX+190,hookY+100, hookX+220,hookY+75);
+  triangle(hookX + 180,hookY+75, hookX+190,hookY+90, hookX+200,hookY+75);
   
   if(isShot == true){// shoots the hook towards the clicked mouse position
     if(hookX + 190 < clickLocatX){
     hookX = hookX + 2;// X speed of the hook
     }
+    else if(hookX + 190 > clickLocatX){
+    hookX = hookX - 2;
+    }
     if(hookY + 78 < clickLocatY){
     hookY = hookY + 3;// Y speed of hook
     }
-      if(hookX + 190 > clickLocatX){
-    hookX = hookX - 2;
-    }
-    if(hookY + 78 > clickLocatY){
+
+    else if(hookY + 78 > clickLocatY){
     hookY = hookY - 3;
     }  
     
     
-    //sets the hook from shooting to returning mode
-    if((hookX + 190 >= clickLocatX-2) && (hookY+100 >= clickLocatY-3) ){
+    //sets shooting to returning mode when it reaches 3 pixels near it
+    if(abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ){
     isShot = false;
     isReturning = true;
   }
@@ -69,12 +70,20 @@ if (isReturning == true){
     }  
 }// end of return if
 
+//sets return and waits for next click to change to shooting
+if(abs(hookX) < 3 && abs(hookY) < 3 ){
+  hookX = 0;
+  hookY = 0;
+  isReturning = false;
+}//end of if
+
 }//end of draw
 
 void mousePressed(){
-  
+ //doesn't allow you to shoot and move the hook when its moving
+  if(!isShot && !isReturning){
 clickLocatX = mouseX;
 clickLocatY = mouseY;
 isShot = true;
-  
+  }
 }
