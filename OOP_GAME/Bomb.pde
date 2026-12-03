@@ -10,19 +10,19 @@ class Bomb {
     println(lane);
     //Bomb spawning lanes
     if (lane == 2) {//create the lanes that the bombs spawn on
-      position.y = 185;
+      position.y = 225;
        position.x = random(50,300);
       velocity.x = 0.7;
       size = 25;
     }
     if (lane == 3) {//lane 2
-      position.y = 300;
+      position.y = 325;
        position.x = random(50,300);
       velocity.x = -0.7;
       size = 40;
     }
     if (lane == 1) {//lane 3
-      position.y = 100;
+      position.y = 125;
        position.x = random(50,300);
       velocity.x = -0.7;
       size = 20;

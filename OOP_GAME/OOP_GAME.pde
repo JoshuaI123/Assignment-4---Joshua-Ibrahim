@@ -1,16 +1,17 @@
 //Variable Things
- //Create timer
+//Create timer
 float timerLength = 500;
 float timerValue = 0;
 
 boolean isShot = false;
 boolean isReturning = false;
-float hookX,hookY;
-float clickLocatX,clickLocatY;
-//add music and declare sounds
-import processing.sound.*;
+float hookX, hookY;
+float clickLocatX, clickLocatY;
 
-//declare horn and background music
+
+//add music and declare sounds
+//import processing.sound.*;
+
 //SoundFile bMusic;
 //SoundFile horn;
 
@@ -28,21 +29,26 @@ void setup() {
   size(400, 400);
 
   pixelDensity(2);
-  
 
-  //add text
-  
+  //display text of goal and lives
+  String s = "Shoot all the fish.";
+  String l = "Lives :";
+  textSize(16);
+  text(s, 140, 20);
+  text(l, 325, 20);
+  textSize(20);
+  text(lives, 376, 20);
 
-  
- //Make Sounds
-//bMusic = new SoundFile(this, "shanty.wav");
-//horn = new SoundFile(this, "boat-horn.wav");  
-  
+
+  //Make Sounds
+ // bMusic = new SoundFile(this, "shanty.wav");
+//  horn = new SoundFile(this, "boat-horn.wav");
+
   //Make 3 Bombs
- bomb1 = new Bomb(1);
- bomb2 = new Bomb(2);
- bomb3 = new Bomb(3);//increases the difficulty
-   
+  bomb1 = new Bomb(1);
+  bomb2 = new Bomb(2);
+  bomb3 = new Bomb(3);//increases the difficulty
+
   //make a 5 fish ARRAYLIST
   for (int i = 0; i < 6; i = i+1) {
 
@@ -51,113 +57,102 @@ void setup() {
     for (int check = 0; check < fishies.size(); check = check+1) {//checks position of fish between each fish
 
       //checks position of each fish compared to the others
-      
+
       if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y) < 40) {
-        
+
         madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 40 pixels between, switch direction
         madeFish.position.x = madeFish.position.x + 20;//and move 20 pixels forward
-        
       }//end of if dist
-      
-
-      
     }//end of check loop
-          fishies.add(madeFish);//creates 5 lil fishies
+    fishies.add(madeFish);//creates 5 lil fishies
   }//end of i loop
 }//end of setup
 
 //DRAW
 
-void draw(){
-    background(70,100,200);
-  //Draw the boat 
+void draw() {
+  background(70, 100, 200);
+  //Draw the boat
   noStroke();
   fill(200);
-  rect(175,30,30,45);
-  fill(255,100,100);
-  ellipse(200,10,700,75);
-  
+  rect(175, 30, 30, 45);
+  fill(255, 100, 100);
+  ellipse(200, 10, 700, 75);
+
   //Draw hook
   stroke(10);
-  line(190,78,hookX+190,hookY+78);
+  line(190, 78, hookX+190, hookY+78);
   fill(200);
-  triangle(hookX + 180,hookY+75, hookX+190,hookY+90, hookX+200,hookY+75);
-  //display text of goal and lives
-   String s = "Shoot all the fish.";
-   String l = "Lives :";
-   textSize(16);
-    text(s, 140,20);
-    text(l, 325,20);
-       textSize(20);
-    text(lives, 376,20);
-  
-  if(isShot == true){// shoots the hook towards the clicked mouse position
-    if(hookX + 190 < clickLocatX){
-    hookX = hookX + 2;// X speed of the hook
-    }
-    else if(hookX + 190 > clickLocatX){
-    hookX = hookX - 2;
-    }
-    if(hookY + 78 < clickLocatY){
-    hookY = hookY + 3;// Y speed of hook
-    }
-  //Add background music
-/*  if(!bMusic.isPlaying()){
-  bMusic.play();
-}//end of if
-*/
-// Move and Display bombs
-//first bomb;
+  triangle(hookX + 180, hookY+75, hookX+190, hookY+90, hookX+200, hookY+75);
 
-    else if(hookY + 78 > clickLocatY){
+
+  if (isShot == true) {// shoots the hook towards the clicked mouse position
+    if (hookX + 190 < clickLocatX) {
+      hookX = hookX + 2;// X speed of the hook
+    } else if (hookX + 190 > clickLocatX) {
+      hookX = hookX - 2;
+    }
+    if (hookY + 78 < clickLocatY) {
+      hookY = hookY + 3;// Y speed of hook
+    }
+  }
+
+  // Move and Display bombs
+  //first bomb;
+
+  else if (hookY + 78 > clickLocatY) {
     hookY = hookY - 3;
-    }  
-    
-    
-    //sets shooting to returning mode when it reaches 3 pixels near it
-    if(abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ){
+  }
+
+
+  //sets shooting to returning mode when it reaches 3 pixels near it
+  if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
     isShot = false;
     isReturning = true;
-bomb1.moveBomb();
-bomb1.displayBomb();
+  }// end of shoot if
 
-//second bomb
-bomb2.moveBomb();
-bomb2.displayBomb();
+  if (isReturning == true) {
 
-//third bomb  
-timerValue += 1;
-if(timerValue >= timerLength){
-  bomb3.moveBomb();
-  bomb3.displayBomb();
- // horn.play();
+    if (hookX  > 0) {//makes the hook return back to its og placement
+      hookX = hookX - 2;
+    }
+    if (hookY  > 0) {
+      hookY = hookY - 3;
+    }
+    if (hookX < 0) {
+      hookX = hookX + 2;
+    }
+    if (hookY < 0) {
+      hookY = hookY + 3;
+    }
+  }// end of return if
+
+  //sets return and waits for next click to change to shooting
+  if (abs(hookX) < 3 && abs(hookY) < 3 ) {
+    hookX = 0;
+    hookY = 0;
+    isReturning = false;
+  }//end of if
+
+  bomb1.moveBomb();
+  bomb1.displayBomb();
+
+  //second bomb
+  bomb2.moveBomb();
+  bomb2.displayBomb();
+
+  //third bomb
+  timerValue += 1;
+  if (timerValue >= timerLength) {
+    bomb3.moveBomb();
+    bomb3.displayBomb();
+   // horn.play();
   }
-}// end of shoot if
-
-if (isReturning == true){
- 
-  if(hookX  > 0){//makes the hook return back to its og placement
-    hookX = hookX - 2;
-    }
-    if(hookY  > 0){
-    hookY = hookY - 3;
-    }
-      if(hookX < 0){
-    hookX = hookX + 2;
-    }
-    if(hookY < 0){
-    hookY = hookY + 3;
-    }  
-}// end of return if
-
-//sets return and waits for next click to change to shooting
-if(abs(hookX) < 3 && abs(hookY) < 3 ){
-  hookX = 0;
-  hookY = 0;
-  isReturning = false;
-}//end of if
-
-
+  
+  //Add background music
+//  if(!bMusic.isPlaying()){
+//   bMusic.play();
+//   }//end of if
 
 
   //draw the Arraylist of fishies
@@ -172,11 +167,11 @@ if(abs(hookX) < 3 && abs(hookY) < 3 ){
   }//end of for loop
 }//end of draw
 
-void mousePressed(){
- //doesn't allow you to shoot and move the hook when its moving
-  if(!isShot && !isReturning){
-clickLocatX = mouseX;
-clickLocatY = mouseY;
-isShot = true;
+void mousePressed() {
+  //doesn't allow you to shoot and move the hook when its moving
+  if (!isShot && !isReturning) {
+    clickLocatX = mouseX;
+    clickLocatY = mouseY;
+    isShot = true;
   }
 }
