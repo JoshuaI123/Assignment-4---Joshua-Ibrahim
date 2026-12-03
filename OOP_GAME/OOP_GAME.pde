@@ -30,14 +30,6 @@ void setup() {
 
   pixelDensity(2);
 
-  //display text of goal and lives
-  String s = "Shoot all the fish.";
-  String l = "Lives :";
-  textSize(16);
-  text(s, 140, 20);
-  text(l, 325, 20);
-  textSize(20);
-  text(lives, 376, 20);
 
 
   //Make Sounds
@@ -86,6 +78,18 @@ void draw() {
   triangle(hookX + 180, hookY+75, hookX+190, hookY+90, hookX+200, hookY+75);
 
 
+  //display text of goal and lives
+  String s = "Shoot all the fish.";
+  String l = "Lives :";
+  fill(0);
+  textSize(18);
+  text(s, 140, 20);
+  text(l, 325, 20);
+  textSize(20);
+  text(lives, 376, 20);
+
+//HOOK SHOOTING
+
   if (isShot == true) {// shoots the hook towards the clicked mouse position
     if (hookX + 190 < clickLocatX) {
       hookX = hookX + 2;// X speed of the hook
@@ -95,10 +99,7 @@ void draw() {
     if (hookY + 78 < clickLocatY) {
       hookY = hookY + 3;// Y speed of hook
     }
-  }
-
-  // Move and Display bombs
-  //first bomb;
+  
 
   else if (hookY + 78 > clickLocatY) {
     hookY = hookY - 3;
@@ -109,8 +110,10 @@ void draw() {
   if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
     isShot = false;
     isReturning = true;
-  }// end of shoot if
-
+  }
+  }//end of isShot if
+  
+  // HOOK RETURNING
   if (isReturning == true) {
 
     if (hookX  > 0) {//makes the hook return back to its og placement
