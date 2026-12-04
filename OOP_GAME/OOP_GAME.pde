@@ -26,15 +26,15 @@ int lives = 3;
 //SETUP
 
 void setup() {
-  size(400, 400);
+  size(400, 400); 
 
   pixelDensity(2);
 
 
 
   //Make Sounds
- // bMusic = new SoundFile(this, "shanty.wav");
-//  horn = new SoundFile(this, "boat-horn.wav");
+  // bMusic = new SoundFile(this, "shanty.wav");
+  //  horn = new SoundFile(this, "boat-horn.wav");
 
   //Make 3 Bombs
   bomb1 = new Bomb(1);
@@ -42,7 +42,7 @@ void setup() {
   bomb3 = new Bomb(3);//increases the difficulty
 
   //make a 5 fish ARRAYLIST
-  for (int i = 0; i < 6; i = i+1) {
+  for (int i = 0; i < 10; i = i+1) {
 
     Fish madeFish = new Fish();
 
@@ -59,6 +59,13 @@ void setup() {
     fishies.add(madeFish);//creates 5 lil fishies
   }//end of i loop
 }//end of setup
+
+
+
+
+
+
+
 
 //DRAW
 
@@ -88,7 +95,7 @@ void draw() {
   textSize(20);
   text(lives, 376, 20);
 
-//HOOK SHOOTING
+  //HOOK SHOOTING
 
   if (isShot == true) {// shoots the hook towards the clicked mouse position
     if (hookX + 190 < clickLocatX) {
@@ -98,21 +105,18 @@ void draw() {
     }
     if (hookY + 78 < clickLocatY) {
       hookY = hookY + 3;// Y speed of hook
+    } else if (hookY + 78 > clickLocatY) {
+      hookY = hookY - 3;
     }
-  
-
-  else if (hookY + 78 > clickLocatY) {
-    hookY = hookY - 3;
-  }
 
 
-  //sets shooting to returning mode when it reaches 3 pixels near it
-  if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
-    isShot = false;
-    isReturning = true;
-  }
+    //sets shooting to returning mode when it reaches 3 pixels near it
+    if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
+      isShot = false;
+      isReturning = true;
+    }
   }//end of isShot if
-  
+
   // HOOK RETURNING
   if (isReturning == true) {
 
@@ -137,6 +141,9 @@ void draw() {
     isReturning = false;
   }//end of if
 
+
+
+
   bomb1.moveBomb();
   bomb1.displayBomb();
 
@@ -149,13 +156,16 @@ void draw() {
   if (timerValue >= timerLength) {
     bomb3.moveBomb();
     bomb3.displayBomb();
-   // horn.play();
+    // horn.play();
   }
-  
+
+
+
+
   //Add background music
-//  if(!bMusic.isPlaying()){
-//   bMusic.play();
-//   }//end of if
+  //  if(!bMusic.isPlaying()){
+  //   bMusic.play();
+  //   }//end of if
 
 
   //draw the Arraylist of fishies
@@ -167,8 +177,48 @@ void draw() {
 
     myFishies.moveFish();
     myFishies.displayFish();
+
+    //Hit detection of fish to hook
+    if (dist(hookX + 190, hookY + 78, fishies.get(i).position.x, fishies.get(i).position.y) < 15) {
+
+      fishies.remove(i);
+      isShot = false;
+      isReturning = true;
+    }//end of fish hit check
   }//end of for loop
+
+
+
+
+
+  //Hit detection for bombs
+  if (dist(hookX + 190, hookY + 78, bomb1.position.x, bomb1.position.y) < 15) {
+
+    lives = lives - 1;
+    isShot = false;
+    isReturning = true;
+  }//end of bomb1 hit check
+
+  if (dist(hookX + 190, hookY + 78, bomb2.position.x, bomb2.position.y) < 15) {
+
+    lives = lives - 1;
+    isShot = false;
+    isReturning = true;
+  }//end of bomb2 hit check
+
+
+  if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
+
+    lives = lives - 1;
+    isShot = false;
+    isReturning = true;
+  }//end of bomb3 hit check
 }//end of draw
+
+
+
+
+
 
 void mousePressed() {
   //doesn't allow you to shoot and move the hook when its moving
