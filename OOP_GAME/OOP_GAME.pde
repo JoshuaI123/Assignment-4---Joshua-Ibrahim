@@ -1,4 +1,12 @@
 //Variable Things
+
+//START BUTTON
+
+boolean start = false;
+float startButtonX = 100;
+float startButtonY = 162;
+
+
 //Create timer
 float timerLength = 500;
 float timerValue = 0;
@@ -23,10 +31,17 @@ Bomb bomb2;
 Bomb bomb3;
 
 int lives = 3;
+
+
+
+
+
+
+
 //SETUP
 
 void setup() {
-  size(400, 400); 
+  size(400, 400);
 
   pixelDensity(2);
 
@@ -71,148 +86,166 @@ void setup() {
 
 void draw() {
   background(70, 100, 200);
-  //Draw the boat
-  noStroke();
-  fill(200);
-  rect(175, 30, 30, 45);
-  fill(255, 100, 100);
-  ellipse(200, 10, 700, 75);
 
-  //Draw hook
-  stroke(10);
-  line(190, 78, hookX+190, hookY+78);
-  fill(200);
-  triangle(hookX + 180, hookY+75, hookX+190, hookY+90, hookX+200, hookY+75);
+  if (start == false) {
+    fill(0);
+    rect(0, 0, 400, 400);
 
-
-  //display text of goal and lives
-  String s = "Shoot all the fish.";
-  String l = "Lives :";
-  fill(0);
-  textSize(18);
-  text(s, 140, 20);
-  text(l, 325, 20);
-  textSize(20);
-  text(lives, 376, 20);
-
-  //HOOK SHOOTING
-
-  if (isShot == true) {// shoots the hook towards the clicked mouse position
-    if (hookX + 190 < clickLocatX) {
-      hookX = hookX + 2;// X speed of the hook
-    } else if (hookX + 190 > clickLocatX) {
-      hookX = hookX - 2;
-    }
-    if (hookY + 78 < clickLocatY) {
-      hookY = hookY + 3;// Y speed of hook
-    } else if (hookY + 78 > clickLocatY) {
-      hookY = hookY - 3;
-    }
-
-
-    //sets shooting to returning mode when it reaches 3 pixels near it
-    if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
-      isShot = false;
-      isReturning = true;
-    }
-  }//end of isShot if
-
-  // HOOK RETURNING
-  if (isReturning == true) {
-
-    if (hookX  > 0) {//makes the hook return back to its og placement
-      hookX = hookX - 2;
-    }
-    if (hookY  > 0) {
-      hookY = hookY - 3;
-    }
-    if (hookX < 0) {
-      hookX = hookX + 2;
-    }
-    if (hookY < 0) {
-      hookY = hookY + 3;
-    }
-  }// end of return if
-
-  //sets return and waits for next click to change to shooting
-  if (abs(hookX) < 3 && abs(hookY) < 3 ) {
-    hookX = 0;
-    hookY = 0;
-    isReturning = false;
-  }//end of if
-
-
-
-
-  bomb1.moveBomb();
-  bomb1.displayBomb();
-
-  //second bomb
-  bomb2.moveBomb();
-  bomb2.displayBomb();
-
-  //third bomb
-  timerValue += 1;
-  if (timerValue >= timerLength) {
-    bomb3.moveBomb();
-    bomb3.displayBomb();
-    // horn.play();
+    fill(255, 0, 0);
+    rect(startButtonX, startButtonY, 200, 80);
+    String e = "START GAME";
+    String r = "Play Hook & Sinker";
+    fill(255);
+    textSize(24);
+    text(e, 140, 210);
+    textSize(45);
+    text(r, 25, 75);
   }
 
+  if (start == true) {
+    //Draw the boat
+    noStroke();
+    fill(200);
+    rect(175, 30, 30, 45);
+    fill(255, 100, 100);
+    ellipse(200, 10, 700, 75);
+
+    //Draw hook
+    stroke(10);
+    line(190, 78, hookX+190, hookY+78);
+    fill(200);
+    triangle(hookX + 180, hookY+75, hookX+190, hookY+90, hookX+200, hookY+75);
+
+
+    //display text of goal and lives
+    String s = "Shoot all the fish.";
+    String l = "Lives :";
+    fill(0);
+    textSize(18);
+    text(s, 140, 20);
+    text(l, 325, 20);
+    textSize(20);
+    text(lives, 376, 20);
+
+    //HOOK SHOOTING
+
+    if (isShot == true) {// shoots the hook towards the clicked mouse position
+      if (hookX + 190 < clickLocatX) {
+        hookX = hookX + 2;// X speed of the hook
+      } else if (hookX + 190 > clickLocatX) {
+        hookX = hookX - 2;
+      }
+      if (hookY + 78 < clickLocatY) {
+        hookY = hookY + 3;// Y speed of hook
+      } else if (hookY + 78 > clickLocatY) {
+        hookY = hookY - 3;
+      }
+
+
+      //sets shooting to returning mode when it reaches 3 pixels near it
+      if (abs((hookX + 190) - clickLocatX) < 3 && abs((hookY+78) - clickLocatY) < 3 ) {
+        isShot = false;
+        isReturning = true;
+      }
+    }//end of isShot if
+
+    // HOOK RETURNING
+    if (isReturning == true) {
+
+      if (hookX  > 0) {//makes the hook return back to its og placement
+        hookX = hookX - 2;
+      }
+      if (hookY  > 0) {
+        hookY = hookY - 3;
+      }
+      if (hookX < 0) {
+        hookX = hookX + 2;
+      }
+      if (hookY < 0) {
+        hookY = hookY + 3;
+      }
+    }// end of return if
+
+    //sets return and waits for next click to change to shooting
+    if (abs(hookX) < 3 && abs(hookY) < 3 ) {
+      hookX = 0;
+      hookY = 0;
+      isReturning = false;
+    }//end of if
 
 
 
-  //Add background music
-  //  if(!bMusic.isPlaying()){
-  //   bMusic.play();
-  //   }//end of if
+
+    bomb1.moveBomb();
+    bomb1.displayBomb();
+
+    //second bomb
+    bomb2.moveBomb();
+    bomb2.displayBomb();
+
+    //third bomb
+    timerValue += 1;
+    if (timerValue >= timerLength) {
+      bomb3.moveBomb();
+      bomb3.displayBomb();
+      // horn.play();
+    }
 
 
-  //draw the Arraylist of fishies
-
-  for (int i = 0; i < fishies.size(); i = i+1) {//
 
 
-    Fish myFishies = fishies.get(i);
+    //Add background music
+    //  if(!bMusic.isPlaying()){
+    //   bMusic.play();
+    //   }//end of if
 
-    myFishies.moveFish();
-    myFishies.displayFish();
 
-    //Hit detection of fish to hook
-    if (dist(hookX + 190, hookY + 78, fishies.get(i).position.x, fishies.get(i).position.y) < 15) {
+    //draw the Arraylist of fishies
 
-      fishies.remove(i);
+    for (int i = 0; i < fishies.size(); i = i+1) {//
+
+
+      Fish myFishies = fishies.get(i);
+
+      myFishies.moveFish();
+      myFishies.displayFish();
+
+      //Hit detection of fish to hook
+      if (dist(hookX + 190, hookY + 78, fishies.get(i).position.x, fishies.get(i).position.y) < 15) {
+
+        fishies.remove(i);
+        isShot = false;
+        isReturning = true;
+      }//end of fish hit check
+    }//end of for loop
+
+
+
+
+
+    //Hit detection for bombs
+    if (dist(hookX + 190, hookY + 78, bomb1.position.x, bomb1.position.y) < 15) {
+
+      lives = lives - 1;
       isShot = false;
       isReturning = true;
-    }//end of fish hit check
-  }//end of for loop
+    }//end of bomb1 hit check
+
+    if (dist(hookX + 190, hookY + 78, bomb2.position.x, bomb2.position.y) < 15) {
+
+      lives = lives - 1;
+      isShot = false;
+      isReturning = true;
+    }//end of bomb2 hit check
 
 
+    if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
 
-
-
-  //Hit detection for bombs
-  if (dist(hookX + 190, hookY + 78, bomb1.position.x, bomb1.position.y) < 15) {
-
-    lives = lives - 1;
-    isShot = false;
-    isReturning = true;
-  }//end of bomb1 hit check
-
-  if (dist(hookX + 190, hookY + 78, bomb2.position.x, bomb2.position.y) < 15) {
-
-    lives = lives - 1;
-    isShot = false;
-    isReturning = true;
-  }//end of bomb2 hit check
-
-
-  if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
-
-    lives = lives - 1;
-    isShot = false;
-    isReturning = true;
-  }//end of bomb3 hit check
+      lives = lives - 1;
+      isShot = false;
+      isReturning = true;
+    }//end of bomb3 hit check
+  }//end of start if
 }//end of draw
 
 
@@ -221,10 +254,19 @@ void draw() {
 
 
 void mousePressed() {
-  //doesn't allow you to shoot and move the hook when its moving
-  if (!isShot && !isReturning) {
-    clickLocatX = mouseX;
-    clickLocatY = mouseY;
-    isShot = true;
+
+  if (start == true) {
+
+    //doesn't allow you to shoot and move the hook when its moving
+    if (!isShot && !isReturning) {
+      clickLocatX = mouseX;
+      clickLocatY = mouseY;
+      isShot = true;
+    }
+  }
+
+  //Actually starts the game and displays and creates everything
+  if (dist(mouseX, mouseY, startButtonX, startButtonY) < 200 ) {
+    start = true;
   }
 }
