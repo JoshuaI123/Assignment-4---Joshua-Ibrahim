@@ -1,3 +1,6 @@
+//add music and declare sounds
+import processing.sound.*;
+
 //Variable Things
 
 //START BUTTON
@@ -5,6 +8,9 @@
 boolean start = false;
 float startButtonX = 100;
 float startButtonY = 162;
+
+float endButtonX = 100;
+float endButtonY = 162;
 
 
 //Create timer
@@ -17,11 +23,8 @@ float hookX, hookY;
 float clickLocatX, clickLocatY;
 
 
-//add music and declare sounds
-//import processing.sound.*;
-
-//SoundFile bMusic;
-//SoundFile horn;
+SoundFile music;
+SoundFile horn;
 
 //initialize Array and Classes
 
@@ -48,8 +51,8 @@ void setup() {
 
 
   //Make Sounds
-  // bMusic = new SoundFile(this, "shanty.wav");
-  //  horn = new SoundFile(this, "boat-horn.wav");
+   music = new SoundFile(this, "shanty.wav.wav");
+    horn = new SoundFile(this, "boat-horn.wav.wav");
 
   //Make 3 Bombs
   bomb1 = new Bomb(1);
@@ -188,16 +191,16 @@ void draw() {
     if (timerValue >= timerLength) {
       bomb3.moveBomb();
       bomb3.displayBomb();
-      // horn.play();
+      horn.play();
     }
 
 
 
 
     //Add background music
-    //  if(!bMusic.isPlaying()){
-    //   bMusic.play();
-    //   }//end of if
+    if(!music.isPlaying()){
+     music.play();
+    }//end of if
 
 
     //draw the Arraylist of fishies
@@ -266,7 +269,7 @@ void mousePressed() {
   }
 
   //Actually starts the game and displays and creates everything
-  if (dist(mouseX, mouseY, startButtonX, startButtonY) < 200 ) {
+  if (dist(mouseX, mouseY, startButtonX, startButtonY) < 100 ) {
     start = true;
   }
 }
