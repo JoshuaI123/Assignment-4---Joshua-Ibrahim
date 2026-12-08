@@ -5,12 +5,12 @@ import processing.sound.*;
 
 //START BUTTON
 
-boolean start = false;
+int start = 1;
 float startButtonX = 100;
 float startButtonY = 162;
 
-float endButtonX = 100;
-float endButtonY = 162;
+float restartButtonX = 100;
+float restartButtonY = 162;
 
 
 //Create timer
@@ -33,7 +33,7 @@ Bomb bomb1;
 Bomb bomb2;
 Bomb bomb3;
 
-int lives = 3;
+int lives = 5;
 
 
 
@@ -51,8 +51,10 @@ void setup() {
 
 
   //Make Sounds
-   music = new SoundFile(this, "shanty.wav.wav");
-    horn = new SoundFile(this, "boat-horn.wav.wav");
+  //Shanty created by studioste on freesound.org
+  //boat horn created by CGeffex on freesound.org
+  music = new SoundFile(this, "shanty.wav.wav");
+  horn = new SoundFile(this, "boat-horn.wav.wav");
 
   //Make 3 Bombs
   bomb1 = new Bomb(1);
@@ -68,13 +70,13 @@ void setup() {
 
       //checks position of each fish compared to the others
 
-      if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y) < 40) {
+      if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y) < 45) {
 
-        madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 40 pixels between, switch direction
+        madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 45 pixels between, switch direction
         madeFish.position.x = madeFish.position.x + 20;//and move 20 pixels forward
       }//end of if dist
     }//end of check loop
-    fishies.add(madeFish);//creates 5 lil fishies
+    fishies.add(madeFish);//creates 10 lil fishies
   }//end of i loop
 }//end of setup
 
@@ -89,8 +91,11 @@ void setup() {
 
 void draw() {
   background(70, 100, 200);
-
-  if (start == false) {
+  
+  
+  
+  //Start Screen game state
+  if (start == 1) {
     fill(0);
     rect(0, 0, 400, 400);
 
@@ -103,9 +108,49 @@ void draw() {
     text(e, 140, 210);
     textSize(45);
     text(r, 25, 75);
-  }
 
-  if (start == true) {
+
+
+
+    //LOSE GAME STATE screen
+  }
+  if (start == 3) {
+    fill(0);
+    rect(0, 0, 400, 400);
+
+    fill(255, 0, 0);
+    rect(restartButtonX, restartButtonY, 200, 80);
+    String e = "Restart?";
+    String r = "This is PRIVATE PROPERTY!";
+    fill(255);
+    textSize(34);
+    text(e, 140, 210);
+    textSize(32);
+    text(r, 25, 75);
+  }
+  
+  
+  //WIN GAME STATE
+    
+  if (start == 4) {
+    fill(0);
+    rect(0, 0, 400, 400);
+
+    fill(255, 0, 0);
+    rect(restartButtonX, restartButtonY, 200, 80);
+    String e = "Restart?";
+    String r = "WHY YOU TAKE MEE FISHIES";
+    fill(255);
+    textSize(34);
+    text(e, 140, 210);
+    textSize(28);
+    text(r, 25, 75);
+  }
+  
+  
+
+//PLAYING GAME STATE
+  if (start == 2) {
     //Draw the boat
     noStroke();
     fill(200);
@@ -178,7 +223,7 @@ void draw() {
 
 
 
-
+    //first bomb
     bomb1.moveBomb();
     bomb1.displayBomb();
 
@@ -191,6 +236,8 @@ void draw() {
     if (timerValue >= timerLength) {
       bomb3.moveBomb();
       bomb3.displayBomb();
+    }
+    if (timerValue == timerLength) {
       horn.play();
     }
 
@@ -198,8 +245,8 @@ void draw() {
 
 
     //Add background music
-    if(!music.isPlaying()){
-     music.play();
+    if (!music.isPlaying()) {
+      music.play();
     }//end of if
 
 
@@ -232,6 +279,8 @@ void draw() {
       lives = lives - 1;
       isShot = false;
       isReturning = true;
+      hookX = 0;
+      hookY = 0;      
     }//end of bomb1 hit check
 
     if (dist(hookX + 190, hookY + 78, bomb2.position.x, bomb2.position.y) < 15) {
@@ -239,6 +288,8 @@ void draw() {
       lives = lives - 1;
       isShot = false;
       isReturning = true;
+      hookX = 0;
+      hookY = 0;      
     }//end of bomb2 hit check
 
 
@@ -247,8 +298,22 @@ void draw() {
       lives = lives - 1;
       isShot = false;
       isReturning = true;
+      hookX = 0;
+      hookY = 0;
     }//end of bomb3 hit check
   }//end of start if
+
+//takes to end screen when you lose
+  if (lives <= 0) {
+    start = 3;
+  }
+  
+  
+  //checks if all fish are alive
+  //brings to win screen
+    if(fishies.size() == 0){
+   start = 4; 
+  }
 }//end of draw
 
 
@@ -258,7 +323,7 @@ void draw() {
 
 void mousePressed() {
 
-  if (start == true) {
+  if (start == 2) {
 
     //doesn't allow you to shoot and move the hook when its moving
     if (!isShot && !isReturning) {
@@ -268,8 +333,42 @@ void mousePressed() {
     }
   }
 
+
+
   //Actually starts the game and displays and creates everything
+  if(start == 1){
   if (dist(mouseX, mouseY, startButtonX, startButtonY) < 100 ) {
-    start = true;
+    start = 2;
   }
-}
+  }
+  
+  
+  
+  
+  if (start == 3) {
+    //restarts the game and objects and brings you to start screen
+    if (dist(mouseX, mouseY, restartButtonX, restartButtonY) < 100 ) {
+      start = 2;
+      lives = 5;
+      timerValue = 0;
+      fishies.clear();
+      hookX = 0;
+      hookY = 0;
+
+      for (int i = 0; i < 10; i = i+1) {
+
+        Fish madeFish = new Fish();
+
+        fishies.add(madeFish);
+      }//end of for
+      
+  bomb1 = new Bomb(1);
+  bomb2 = new Bomb(2);
+  bomb3 = new Bomb(3);
+    }//end of end dist if
+    
+  }//end of start == 3
+  
+
+  
+}//end of mouse press
