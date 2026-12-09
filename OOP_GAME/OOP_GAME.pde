@@ -1,11 +1,13 @@
 //add music and declare sounds
 import processing.sound.*;
 
-//Variable Things
+SoundFile music;
+SoundFile horn;
 
-int noiseChange = 0;
 
-//START BUTTON
+
+
+//START and RESTART BUTTON
 
 int start = 1;
 float startButtonX = 100;
@@ -19,14 +21,14 @@ float restartButtonY = 162;
 float timerLength = 500;
 float timerValue = 0;
 
-boolean isShot = false;
-boolean isReturning = false;
+//Variable
+boolean isShot = false; //determines if you've shot
+boolean isReturning = false;//determines if hooks reached mouse click
 float hookX, hookY;
 float clickLocatX, clickLocatY;
 
-
-SoundFile music;
-SoundFile horn;
+int noiseChange = 0;
+int lives = 5;
 
 //initialize Array and Classes
 
@@ -35,12 +37,6 @@ Bomb bomb1;
 Bomb bomb2;
 Bomb bomb3;
 
-int lives = 5;
-
-
-
-
-
 
 
 //SETUP
@@ -48,7 +44,7 @@ int lives = 5;
 void setup() {
   size(400, 400);
   pixelDensity(2);
-noiseChange += 25;
+  noiseChange += 25;
 
 
   //Make Sounds
@@ -63,20 +59,25 @@ noiseChange += 25;
   bomb3 = new Bomb(3);//increases the difficulty
 
   //make a 5 fish ARRAYLIST
-  for (int i = 0; i < 1; i = i+1) {
+  for (int i = 0; i < 10; i = i+1) {
 
     Fish madeFish = new Fish();
 
-    for (int check = 0; check < fishies.size(); check = check+1) {//checks position of fish between each fish
+
+    //checks position of fish between each fish
+    for (int check = 0; check < fishies.size(); check = check+1) {
 
       //checks position of each fish compared to the others
 
       if (dist(madeFish.position.x, madeFish.position.y, fishies.get(check).position.x, fishies.get(check).position.y) < 45) {
 
-        madeFish.velocity.x = madeFish.velocity.x *-1;// if fish are 45 pixels between, switch direction
-        madeFish.position.x = madeFish.position.x + 20;//and move 20 pixels forward
+        madeFish.velocity.x = madeFish.velocity.x *-1;
+        // if fish are 45 pixels between, switch direction
+        madeFish.position.x = madeFish.position.x + 20;
+        //move 20 pixels forward
       }//end of if dist
     }//end of check loop
+
     fishies.add(madeFish);//creates 10 lil fishies
   }//end of i loop
 }//end of setup
@@ -91,20 +92,20 @@ noiseChange += 25;
 //DRAW
 
 void draw() {
-  
-  
-  //Perlin noise Backdrop
   background(70, 100, 200);
-  
-  for(int i = 0; i < 400; i++){
-    
-    
-    
+
+
+
+  //Perlin noise Backdrop
+  for (int i = 0; i < 400; i++) {
+
+
+    //simulate ocean mountains in back
     float x = noise(i * 0.03 + noiseChange) * 100;
     float y = 250 - x;
-    
-    stroke(0,0,139);
-    line(i,y,i,400);
+
+    stroke(0, 0, 139);
+    line(i, y, i, 400);
   }
 
 
@@ -150,6 +151,8 @@ void draw() {
   //WIN GAME STATE
 
   if (start == 4) {
+    //when all fish are shot do this
+
     fill(0);
     rect(0, 0, 400, 400);
 
@@ -176,6 +179,8 @@ void draw() {
 
   //PLAYING GAME STATE
   if (start == 2) {
+    //when start or play again is clicked  do this
+
     //Draw the boat
     noStroke();
     fill(200);
@@ -270,7 +275,7 @@ void draw() {
 
 
     //Add background music
-    if (!music.isPlaying()) {
+    if (!music.isPlaying()) {//stops music overlap
       music.play();
     }//end of if
 
@@ -298,7 +303,7 @@ void draw() {
 
 
 
-    //Hit detection for bombs
+    //Hit detection for all bombs
     if (dist(hookX + 190, hookY + 78, bomb1.position.x, bomb1.position.y) < 15) {
 
       lives = lives - 1;
@@ -317,7 +322,8 @@ void draw() {
       hookY = 0;
     }//end of bomb2 hit check
 
-    if (timerValue >= timerLength) {
+    if (timerValue >= timerLength) {//stops you from hitting invisible bomb
+
       if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
 
         lives = lives - 1;
@@ -350,7 +356,7 @@ void mousePressed() {
 
   if (start == 2) {
 
-    //doesn't allow you to shoot and move the hook when its moving
+    //doesn't allow you to do anything when hook is moving
     if (!isShot && !isReturning) {
       clickLocatX = mouseX;
       clickLocatY = mouseY;
@@ -360,7 +366,7 @@ void mousePressed() {
 
 
 
-  //Actually starts the game and displays and creates everything
+  //starts the game and creates everything
   if (start == 1) {
     if (dist(mouseX, mouseY, startButtonX, startButtonY) < 100 ) {
       start = 2;
@@ -370,8 +376,9 @@ void mousePressed() {
 
 
 
-  if (start == 3) {
-    //restarts the game and objects and brings you to start screen
+  if (start == 3 || start == 4) {//if game is lost or is won do this
+
+    //restarts the game and objects and brings you to gameplay screen
     if (dist(mouseX, mouseY, restartButtonX, restartButtonY) < 100 ) {
       start = 2;
       lives = 5;
