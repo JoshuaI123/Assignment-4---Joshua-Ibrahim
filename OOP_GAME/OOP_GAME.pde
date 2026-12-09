@@ -3,6 +3,8 @@ import processing.sound.*;
 
 //Variable Things
 
+int noiseChange = 0;
+
 //START BUTTON
 
 int start = 1;
@@ -45,9 +47,8 @@ int lives = 5;
 
 void setup() {
   size(400, 400);
-
   pixelDensity(2);
-
+noiseChange += 25;
 
 
   //Make Sounds
@@ -62,7 +63,7 @@ void setup() {
   bomb3 = new Bomb(3);//increases the difficulty
 
   //make a 5 fish ARRAYLIST
-  for (int i = 0; i < 10; i = i+1) {
+  for (int i = 0; i < 1; i = i+1) {
 
     Fish madeFish = new Fish();
 
@@ -90,10 +91,26 @@ void setup() {
 //DRAW
 
 void draw() {
+  
+  
+  //Perlin noise Backdrop
   background(70, 100, 200);
   
-  
-  
+  for(int i = 0; i < 400; i++){
+    
+    
+    
+    float x = noise(i * 0.03 + noiseChange) * 100;
+    float y = 250 - x;
+    
+    stroke(0,0,139);
+    line(i,y,i,400);
+  }
+
+
+
+
+
   //Start Screen game state
   if (start == 1) {
     fill(0);
@@ -128,28 +145,36 @@ void draw() {
     textSize(32);
     text(r, 25, 75);
   }
-  
-  
+
+
   //WIN GAME STATE
-    
+
   if (start == 4) {
     fill(0);
     rect(0, 0, 400, 400);
 
     fill(255, 0, 0);
     rect(restartButtonX, restartButtonY, 200, 80);
-    String e = "Restart?";
-    String r = "WHY YOU TAKE MEE FISHIES";
+    String e = "Play Again";
+    String r = "YOU TAKE ALL ME FISHIES";
     fill(255);
     textSize(34);
     text(e, 140, 210);
     textSize(28);
     text(r, 25, 75);
-  }
-  
-  
 
-//PLAYING GAME STATE
+    //dead fish
+    fill(255, 215, 0);
+    triangle(150, 275, 150, 325, 200, 300);
+    ellipse(210, 300, 75, 40);
+    fill(0);
+    line(220, 290, 230, 310);
+    line(220, 310, 230, 290);
+  }
+
+
+
+  //PLAYING GAME STATE
   if (start == 2) {
     //Draw the boat
     noStroke();
@@ -280,7 +305,7 @@ void draw() {
       isShot = false;
       isReturning = true;
       hookX = 0;
-      hookY = 0;      
+      hookY = 0;
     }//end of bomb1 hit check
 
     if (dist(hookX + 190, hookY + 78, bomb2.position.x, bomb2.position.y) < 15) {
@@ -289,30 +314,30 @@ void draw() {
       isShot = false;
       isReturning = true;
       hookX = 0;
-      hookY = 0;      
+      hookY = 0;
     }//end of bomb2 hit check
 
+    if (timerValue >= timerLength) {
+      if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
 
-    if (dist(hookX + 190, hookY + 78, bomb3.position.x, bomb3.position.y) < 20) {
-
-      lives = lives - 1;
-      isShot = false;
-      isReturning = true;
-      hookX = 0;
-      hookY = 0;
-    }//end of bomb3 hit check
-  }//end of start if
-
-//takes to end screen when you lose
+        lives = lives - 1;
+        isShot = false;
+        isReturning = true;
+        hookX = 0;
+        hookY = 0;
+      }//end of bomb3 hit check
+    }//end of start if
+  }
+  //takes to end screen when you lose
   if (lives <= 0) {
     start = 3;
   }
-  
-  
+
+
   //checks if all fish are alive
   //brings to win screen
-    if(fishies.size() == 0){
-   start = 4; 
+  if (fishies.size() == 0) {
+    start = 4;
   }
 }//end of draw
 
@@ -336,15 +361,15 @@ void mousePressed() {
 
 
   //Actually starts the game and displays and creates everything
-  if(start == 1){
-  if (dist(mouseX, mouseY, startButtonX, startButtonY) < 100 ) {
-    start = 2;
+  if (start == 1) {
+    if (dist(mouseX, mouseY, startButtonX, startButtonY) < 100 ) {
+      start = 2;
+    }
   }
-  }
-  
-  
-  
-  
+
+
+
+
   if (start == 3) {
     //restarts the game and objects and brings you to start screen
     if (dist(mouseX, mouseY, restartButtonX, restartButtonY) < 100 ) {
@@ -361,14 +386,10 @@ void mousePressed() {
 
         fishies.add(madeFish);
       }//end of for
-      
-  bomb1 = new Bomb(1);
-  bomb2 = new Bomb(2);
-  bomb3 = new Bomb(3);
-    }//end of end dist if
-    
-  }//end of start == 3
-  
 
-  
+      bomb1 = new Bomb(1);
+      bomb2 = new Bomb(2);
+      bomb3 = new Bomb(3);
+    }//end of end dist if
+  }//end of start == 3
 }//end of mouse press

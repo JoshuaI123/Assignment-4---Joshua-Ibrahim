@@ -41,7 +41,7 @@ class Bomb {
   void displayBomb() {
 //Draw The bombs
 
-fill(50);
+fill(208, 61, 86);
 ellipse(position.x,position.y,size,size);
 fill(150);
 
